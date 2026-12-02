@@ -11,7 +11,7 @@ Everything here reflects my preferences: the tools I use, the defaults I like. I
 - **Homebrew everywhere.** One package manager on macOS and Linux, one [`Brewfile`](Brewfile). Simple, and configured in one file.
 - **Symlinks, not copies.** Dotfiles live in this repo and are linked into place, so a change on any machine shows up in `git status` instead of quietly drifting.
 - **zsh with Oh My Zsh.** A great zsh customization [ecosystem](https://github.com/ohmyzsh/).
-- **nvm for Node.js,** loaded lazily so the shell starts fast.
+- **nvm for Node.js,** loaded lazily so the shell starts fast. `.zprofile` still puts nvm's default Node on PATH (by reading its alias files, not loading nvm), so programs started from the shell, like Neovim's Mason, find `node` and `npm`.
 - **1Password for secrets.** Commits and tags are signed with an SSH key that only exists in 1Password.
 - **Docker Desktop** provides Docker on macOS with a GUI.
 - **Re-running is updating.** `install.sh` is safe to run any time; `downbeat update` is the shortcut.
@@ -145,9 +145,9 @@ My Ghostty config is `home/.config/ghostty/config.ghostty`, at the XDG path Ghos
 
 ### Neovim
 
-My Neovim config is the [LazyVim starter](https://github.com/LazyVim/starter) in `home/.config/nvim/`, with a few changes borrowed from Omarchy: no format on save (format with `<leader>cf`), absolute line numbers, the neo-tree file tree, no news pop-ups and no animated scrolling. The colorscheme is Solarized Dark ([solarized.nvim](https://github.com/maxmx03/solarized.nvim)), to match Ghostty. Plugins install from GitHub the first time `nvim` starts; update them with `:Lazy update`. `:checkhealth lazyvim` lists anything missing.
+My Neovim config is the [LazyVim starter](https://github.com/LazyVim/starter) in `home/.config/nvim/`, with a few changes borrowed from Omarchy: no format on save (format with `<leader>cf`), absolute line numbers, the neo-tree file tree, no news pop-ups and no animated scrolling. The colorscheme is Solarized Dark ([solarized.nvim](https://github.com/maxmx03/solarized.nvim)), to match Ghostty. Language support (server, formatter, linter) comes from LazyVim's extras for Docker, JSON, Markdown, Python, Terraform, YAML and shell (`util.dot`); Mason downloads the tools on first use, and `:Mason` shows them. Plugins install from GitHub the first time `nvim` starts; update them with `:Lazy update`. `:checkhealth lazyvim` lists anything missing.
 
-The neo-tree extra is imported in `lua/config/lazy.lua` rather than enabled with `:LazyExtras`, which writes to `lazyvim.json`. That file and `lazy-lock.json` are written into `~/.config/nvim` and aren't tracked here. Minimal mode skips this config, since apt's Neovim is too old for LazyVim.
+Extras are imported in `lua/config/lazy.lua` rather than enabled with `:LazyExtras`, which writes to `lazyvim.json`. That file and `lazy-lock.json` are written into `~/.config/nvim` and aren't tracked here. Minimal mode skips this config, since apt's Neovim is too old for LazyVim.
 
 ### Git identity and signing
 
