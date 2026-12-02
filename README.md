@@ -145,7 +145,7 @@ My Ghostty config is `home/.config/ghostty/config.ghostty`, at the XDG path Ghos
 
 ### Neovim
 
-My Neovim config is the [LazyVim starter](https://github.com/LazyVim/starter) in `home/.config/nvim/`, with a few changes borrowed from Omarchy: no format on save (format with `<leader>cf`), absolute line numbers, the neo-tree file tree, no news pop-ups and no animated scrolling. Plugins install from GitHub the first time `nvim` starts; update them with `:Lazy update`. `:checkhealth lazyvim` lists anything missing.
+My Neovim config is the [LazyVim starter](https://github.com/LazyVim/starter) in `home/.config/nvim/`, with a few changes borrowed from Omarchy: no format on save (format with `<leader>cf`), absolute line numbers, the neo-tree file tree, no news pop-ups and no animated scrolling. The colorscheme is Solarized Dark ([solarized.nvim](https://github.com/maxmx03/solarized.nvim)), to match Ghostty. Plugins install from GitHub the first time `nvim` starts; update them with `:Lazy update`. `:checkhealth lazyvim` lists anything missing.
 
 The neo-tree extra is imported in `lua/config/lazy.lua` rather than enabled with `:LazyExtras`, which writes to `lazyvim.json`. That file and `lazy-lock.json` are written into `~/.config/nvim` and aren't tracked here. Minimal mode skips this config, since apt's Neovim is too old for LazyVim.
 
