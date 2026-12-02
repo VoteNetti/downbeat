@@ -143,6 +143,12 @@ Use `git config --file ~/.gitconfig.local ...` rather than `git config --global 
 
 My Ghostty config is `home/.config/ghostty/config.ghostty`, at the XDG path Ghostty reads on both macOS and Linux. On macOS, Ghostty also reads `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` *after* the XDG file, so anything there overrides this repo. Keep that file absent. Reload with `cmd+shift+,`.
 
+### Neovim
+
+My Neovim config is the [LazyVim starter](https://github.com/LazyVim/starter) in `home/.config/nvim/`, with a few changes borrowed from Omarchy: no format on save (format with `<leader>cf`), absolute line numbers, the neo-tree file tree, no news pop-ups and no animated scrolling. Plugins install from GitHub the first time `nvim` starts; update them with `:Lazy update`. `:checkhealth lazyvim` lists anything missing.
+
+The neo-tree extra is imported in `lua/config/lazy.lua` rather than enabled with `:LazyExtras`, which writes to `lazyvim.json`. That file and `lazy-lock.json` are written into `~/.config/nvim` and aren't tracked here. Minimal mode skips this config, since apt's Neovim is too old for LazyVim.
+
 ### Git identity and signing
 
 No identity lives in this repo. `home/.gitconfig` only holds my preferences, including signing every commit and tag with SSH. Who is signing is set per machine in `~/.gitconfig.local`:
