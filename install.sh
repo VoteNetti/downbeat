@@ -307,7 +307,7 @@ fi
 step "Remember mode" save_mode
 
 echo
-if [ "$MODE" = full ] && ! gh auth status &> /dev/null; then
+if [ "$MODE" = full ] && command -v gh &> /dev/null && ! gh auth status &> /dev/null; then
     echo "🔑 GitHub CLI is not logged in. For pull requests and issues from the terminal, run:"
     echo "     gh auth login"
     echo
