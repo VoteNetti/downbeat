@@ -133,7 +133,7 @@ These are sourced or included if present, and never tracked:
 | File | Use for |
 |---|---|
 | `~/.zshrc.local` | Per-machine aliases and tool integrations |
-| `~/.zprofile.local` | Per-machine PATH changes (e.g. Docker Desktop) |
+| `~/.zprofile.local` | Per-machine PATH changes (e.g. Docker Desktop) and Brewfile skips (see [Packages](#packages)) |
 | `~/.gitconfig.local` | Written by `install.sh`: name, email, signing key, and the 1Password signer (or signing turned off) |
 | `~/.config/ghostty/config.local.ghostty` | Per-machine Ghostty settings (font size, etc.) |
 
@@ -168,6 +168,15 @@ Edit the [`Brewfile`](Brewfile) and re-run `./install.sh` (or just `brew bundle`
 ```bash
 brew bundle cleanup
 ```
+
+To leave a Brewfile package off one machine (say, `gh` on a work laptop), I list it in Homebrew's skip variables in that machine's `~/.zprofile.local`, space-separated, instead of editing the Brewfile:
+
+```bash
+export HOMEBREW_BUNDLE_BREW_SKIP="gh"
+export HOMEBREW_BUNDLE_CASK_SKIP="drawio sublime-text"
+```
+
+`brew bundle` then skips them on install, and `downbeat status` doesn't report them as missing. Skipping doesn't uninstall anything, so I run `brew uninstall` once for anything already there. A tap formula needs its full name (`anomalyco/tap/opencode`), and I also list its tap in `HOMEBREW_BUNDLE_TAP_SKIP` (`anomalyco/tap`); `install.sh` still adds and trusts the tap, but nothing from it is installed. The variables have to be in the environment that runs `install.sh`: `downbeat update` from a terminal picks them up, but on a brand-new machine I `export` them before running the bootstrap one-liner.
 
 Not in the Brewfile:
 - **Docker CLI:** comes with the `docker-desktop` cask. Brew's `docker` formula conflicts with it.
