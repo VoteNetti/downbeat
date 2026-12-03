@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 - `ls` and friends use eza through Oh My Zsh's `eza` plugin, with icons, directories first, a header row, a git status column and clickable file names (`ll` for the long view; `l` still works). `eza` and the JetBrainsMono Nerd Font cask are in the Brewfile
+- Neovim config: the LazyVim starter with format on save off, absolute line numbers, the neo-tree extra, no news pop-ups or animated scrolling, the Solarized Dark colorscheme to match Ghostty, and LazyVim's language extras for Docker, JSON, Markdown, Python, Terraform, YAML and shell. `fd`, `lazygit` and `tree-sitter-cli` are in the Brewfile. Minimal mode skips it
+
+### Changed
+- `.zprofile` puts nvm's default Node on PATH by reading nvm's alias files, without loading nvm, so programs started from the shell (like Mason in Neovim) find `node` and `npm` while nvm stays lazy
 
 ## [3.3.0] - 2026-11-13
 

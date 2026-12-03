@@ -129,10 +129,11 @@ link_dotfiles() {
     while IFS= read -r -d '' src; do
         rel="${src#"$REPO_DIR/home/"}"
         dest="$HOME/$rel"
-        # GUI config and the downbeat command (which needs brew) are not for minimal machines
+        # GUI config, LazyVim (too new for apt's Neovim) and the downbeat command (which needs brew)
+        # are not for minimal machines
         if [ "$MODE" = minimal ]; then
             case "$rel" in
-                .config/ghostty/* | .local/bin/downbeat) continue ;;
+                .config/ghostty/* | .config/nvim/* | .local/bin/downbeat) continue ;;
             esac
         fi
         if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$src" ]; then
