@@ -8,7 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Per-machine Brewfile exceptions: Homebrew's `HOMEBREW_BUNDLE_BREW_SKIP` / `HOMEBREW_BUNDLE_CASK_SKIP` in `~/.zprofile.local`, documented in the README
 - `ls` and friends use eza through Oh My Zsh's `eza` plugin, with icons, directories first, a header row, a git status column and clickable file names (`ll` for the long view; `l` still works). `eza` and the JetBrainsMono Nerd Font cask are in the Brewfile
+
+### Fixed
+- `install.sh` no longer says GitHub CLI isn't logged in when `gh` isn't installed
 
 ## [3.3.0] - 2026-11-13
 

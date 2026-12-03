@@ -1,6 +1,8 @@
 # My packages for downbeat: the tools I want on every machine.
 # `brew bundle` installs anything missing and upgrades anything outdated.
 # Everything outside `if OS.mac?` must also work with Homebrew on Linux.
+# To leave a package off one machine, name it in HOMEBREW_BUNDLE_BREW_SKIP or
+# HOMEBREW_BUNDLE_CASK_SKIP (space-separated) in that machine's ~/.zprofile.local.
 #
 # Not managed here:
 #   - Docker CLI: Docker Desktop (cask below) ships its own `docker` CLI, which conflicts
